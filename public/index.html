@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#05070c" />
+  <title>RugPulse AI — Solana Token Radar</title>
+  <meta name="description" content="Birdeye-powered Solana token discovery, risk scoring, and momentum radar." />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> Birdeye Data Sprint Build</div>
+        <h1>RugPulse AI</h1>
+        <p class="lead">Fresh Solana launches ranked by live momentum, liquidity, and rug-risk signals — compressed into one trader decision.</p>
+        <div class="hero-actions">
+          <button id="refreshBtn" class="primary">Refresh live radar</button>
+          <a class="ghost" href="/.netlify/functions/health" target="_blank">API health</a>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="orb"></div>
+        <div class="metric big"><span id="modeLabel">SERVER</span><strong id="topScore">--</strong><small>top pulse score</small></div>
+        <div class="grid2">
+          <div class="metric"><strong id="liveCount">--</strong><small>tokens scanned</small></div>
+          <div class="metric"><strong id="apiCalls">--</strong><small>Birdeye calls</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="search-wrap"><span>⌕</span><input id="search" placeholder="Search symbol, name, or address" /></div>
+      <div class="filters">
+        <button class="filter active" data-filter="ALL">All</button>
+        <button class="filter" data-filter="WATCH">Watch</button>
+        <button class="filter" data-filter="SPECULATIVE">Speculative</button>
+        <button class="filter" data-filter="DANGER">Danger</button>
+      </div>
+    </section>
+
+    <section class="status-card" id="statusCard">
+      <div class="spinner"></div>
+      <div><b>Connecting to Netlify server function…</b><p>Browser → Netlify Function → Birdeye. No CORS fake mode.</p></div>
+    </section>
+
+    <section id="cards" class="cards"></section>
+
+    <section class="deep-panel">
+      <div>
+        <h2>How RugPulse scores tokens</h2>
+        <p>Each token is normalized from Birdeye live data, then scored across momentum, safety, and freshness. The final output is intentionally simple: WATCH, SPECULATIVE, DANGER, or AVOID.</p>
+      </div>
+      <div class="formula">
+        <span>Momentum</span><span>Safety</span><span>Freshness</span><b>Pulse Score</b>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
